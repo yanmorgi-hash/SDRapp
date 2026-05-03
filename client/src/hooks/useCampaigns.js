@@ -18,7 +18,13 @@ export function useCampaigns() {
     }
   }, []);
 
-  useEffect(() => { fetch(); }, [fetch]);
+  useEffect(() => {
+    let active = true;
+    api.listCampaigns()
+      .then(data => { if (active) { setCampaigns(data); setLoading(false); } })
+      .catch(e => { if (active) { setError(e.response?.data?.error || e.message); setLoading(false); } });
+    return () => { active = false; };
+  }, []);
 
   const createCampaign = async (data) => {
     const record = await api.createCampaign(data);

@@ -18,7 +18,13 @@ export function usePersonas(icpId) {
     }
   }, [icpId]);
 
-  useEffect(() => { fetch(); }, [fetch]);
+  useEffect(() => {
+    let active = true;
+    api.listPersonas(icpId)
+      .then(data => { if (active) { setPersonas(data); setLoading(false); } })
+      .catch(e => { if (active) { setError(e.response?.data?.error || e.message); setLoading(false); } });
+    return () => { active = false; };
+  }, [icpId]);
 
   const createPersona = async (data) => {
     const record = await api.createPersona(data);

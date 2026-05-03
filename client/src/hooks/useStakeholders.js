@@ -18,7 +18,13 @@ export function useStakeholders(accountId) {
     }
   }, [accountId]);
 
-  useEffect(() => { fetch(); }, [fetch]);
+  useEffect(() => {
+    let active = true;
+    api.listStakeholders(accountId)
+      .then(data => { if (active) { setStakeholders(data); setLoading(false); } })
+      .catch(e => { if (active) { setError(e.response?.data?.error || e.message); setLoading(false); } });
+    return () => { active = false; };
+  }, [accountId]);
 
   const createStakeholder = async (data) => {
     const record = await api.createStakeholder(data);

@@ -19,7 +19,13 @@ export function useICPs(campaignId) {
     }
   }, [campaignId]);
 
-  useEffect(() => { fetch(); }, [fetch]);
+  useEffect(() => {
+    let active = true;
+    api.listICPs(campaignId ? { campaignId } : {})
+      .then(data => { if (active) { setICPs(data); setLoading(false); } })
+      .catch(e => { if (active) { setError(e.response?.data?.error || e.message); setLoading(false); } });
+    return () => { active = false; };
+  }, [campaignId]);
 
   const createICP = async (data) => {
     const record = await api.createICP(data);

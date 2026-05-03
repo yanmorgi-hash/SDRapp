@@ -18,7 +18,13 @@ export function useAccounts() {
     }
   }, []);
 
-  useEffect(() => { fetch(); }, [fetch]);
+  useEffect(() => {
+    let active = true;
+    api.listAccounts()
+      .then(data => { if (active) { setAccounts(data); setLoading(false); } })
+      .catch(e => { if (active) { setError(e.response?.data?.error || e.message); setLoading(false); } });
+    return () => { active = false; };
+  }, []);
 
   const createAccount = async (data) => {
     const record = await api.createAccount(data);

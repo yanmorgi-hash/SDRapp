@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AppShell from './components/layout/AppShell.jsx';
 import HomePage from './pages/HomePage.jsx';
 import CampaignsPage from './pages/CampaignsPage.jsx';

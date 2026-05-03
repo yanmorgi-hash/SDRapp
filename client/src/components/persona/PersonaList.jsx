@@ -7,7 +7,6 @@ import ExportButton from '../shared/ExportButton.jsx';
 import LoadingSpinner from '../shared/LoadingSpinner.jsx';
 import ErrorBanner from '../shared/ErrorBanner.jsx';
 import { generatePersonas } from '../../api/personasApi.js';
-import { createICP } from '../../api/icpsApi.js';
 
 export default function PersonaList({ icpId, personas, loading, error, onCreate, onUpdate, onDelete }) {
   const [showForm, setShowForm] = useState(false);
