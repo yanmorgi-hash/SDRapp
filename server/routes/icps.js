@@ -4,7 +4,7 @@ import * as ctrl from '../controllers/icpController.js';
 
 const router = Router();
 
-router.post('/generate', upload.single('file'), ctrl.generate);
+router.post('/generate', upload.array('files', 100), ctrl.generate);
 router.get('/', ctrl.list);
 router.post('/', ctrl.create);
 router.get('/:id', ctrl.getOne);

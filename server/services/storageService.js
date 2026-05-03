@@ -7,6 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, '../data');
 
 const FILE_MAP = {
+  campaigns: path.join(DATA_DIR, 'campaigns.json'),
+  uploads: path.join(DATA_DIR, 'uploads.json'),
   icps: path.join(DATA_DIR, 'icps.json'),
   personas: path.join(DATA_DIR, 'personas.json'),
   accounts: path.join(DATA_DIR, 'accounts.json'),

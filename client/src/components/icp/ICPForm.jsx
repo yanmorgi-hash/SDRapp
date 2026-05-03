@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { COMPANY_SIZES } from '../../utils/constants.js';
 
-const empty = { name: '', industry: '', companySize: '', geography: '', painPoints: '', rationale: '' };
+const empty = { name: '', industry: '', companySize: '', geography: '', painPoints: '', rationale: '', productName: '', icpCampaignName: '' };
 
-export default function ICPForm({ initial = {}, onSubmit, onCancel, loading }) {
-  const [form, setForm] = useState({ ...empty, ...initial, painPoints: (initial.painPoints || []).join(', ') });
+export default function ICPForm({ initial = {}, campaignId, onSubmit, onCancel, loading }) {
+  const [form, setForm] = useState({
+    ...empty,
+    ...initial,
+    painPoints: (initial.painPoints || []).join(', '),
+  });
 
   const handle = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
@@ -13,13 +17,30 @@ export default function ICPForm({ initial = {}, onSubmit, onCancel, loading }) {
     onSubmit({
       ...form,
       painPoints: form.painPoints.split(',').map((s) => s.trim()).filter(Boolean),
+      campaignId: campaignId || initial.campaignId || null,
     });
   };
 
   return (
     <form onSubmit={submit} className="space-y-4">
+      {/* Tagging fields */}
+      <div className="grid grid-cols-2 gap-3 pb-4 border-b border-gray-100">
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">Product Name <span className="text-gray-400">(tag)</span></label>
+          <input name="productName" value={form.productName} onChange={handle}
+            placeholder="e.g. Acme Platform"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label className="block text-xs font-medium text-gray-700 mb-1">ICP Campaign Name <span className="text-gray-400">(tag)</span></label>
+          <input name="icpCampaignName" value={form.icpCampaignName} onChange={handle}
+            placeholder="e.g. Q1 ENT Push"
+            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+      </div>
+
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+        <label className="block text-sm font-medium text-gray-700 mb-1">ICP Name *</label>
         <input name="name" value={form.name} onChange={handle} required
           className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
       </div>

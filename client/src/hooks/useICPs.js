@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import * as api from '../api/icpsApi.js';
 
-export function useICPs() {
+export function useICPs(campaignId) {
   const [icps, setICPs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -10,13 +10,14 @@ export function useICPs() {
     try {
       setLoading(true);
       setError(null);
-      setICPs(await api.listICPs());
+      const params = campaignId ? { campaignId } : {};
+      setICPs(await api.listICPs(params));
     } catch (e) {
       setError(e.response?.data?.error || e.message);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [campaignId]);
 
   useEffect(() => { fetch(); }, [fetch]);
 

@@ -2,7 +2,7 @@ import axios from 'axios';
 
 const base = '/api/icps';
 
-export const listICPs = () => axios.get(base).then((r) => r.data);
+export const listICPs = (params = {}) => axios.get(base, { params }).then((r) => r.data);
 export const getICP = (id) => axios.get(`${base}/${id}`).then((r) => r.data);
 export const createICP = (data) => axios.post(base, data).then((r) => r.data);
 export const updateICP = (id, data) => axios.put(`${base}/${id}`, data).then((r) => r.data);
