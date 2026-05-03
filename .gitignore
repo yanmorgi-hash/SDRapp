@@ -1,0 +1,18 @@
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Never commit the API key
+server/.env
+
+# Build output
+client/dist/
+
+# Uploaded files (transient)
+server/uploads/
+
+# Data files (optional — remove this line if you want to commit seed data)
+server/data/
+
+# OS
+.DS_Store

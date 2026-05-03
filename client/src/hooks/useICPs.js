@@ -1,0 +1,41 @@
+import { useState, useEffect, useCallback } from 'react';
+import * as api from '../api/icpsApi.js';
+
+export function useICPs() {
+  const [icps, setICPs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const fetch = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      setICPs(await api.listICPs());
+    } catch (e) {
+      setError(e.response?.data?.error || e.message);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { fetch(); }, [fetch]);
+
+  const createICP = async (data) => {
+    const record = await api.createICP(data);
+    setICPs((prev) => [...prev, record]);
+    return record;
+  };
+
+  const updateICP = async (id, data) => {
+    const record = await api.updateICP(id, data);
+    setICPs((prev) => prev.map((icp) => (icp.id === id ? record : icp)));
+    return record;
+  };
+
+  const deleteICP = async (id) => {
+    await api.deleteICP(id);
+    setICPs((prev) => prev.filter((icp) => icp.id !== id));
+  };
+
+  return { icps, loading, error, createICP, updateICP, deleteICP, refetch: fetch };
+}
